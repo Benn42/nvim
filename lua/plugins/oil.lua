@@ -23,6 +23,5 @@ require('oil').setup {
     end,
   },
 }
-print(require('oil.config').default_file_explorer)
 
 vim.keymap.set('n', '<leader>pv', '<CMD>Oil<CR>', { desc = 'Open parent directory' })
