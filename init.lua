@@ -68,7 +68,7 @@ do
     desc = 'Highlight when yanking (copying) text',
     group = vim.api.nvim_create_augroup('kickstart-highlight-yank', { clear = true }),
     callback = function()
-      vim.hl.on_yank()
+      vim.hl.hl_op()
     end,
   })
 end
@@ -84,7 +84,7 @@ do
       if output == '' then
         output = 'No output from build command.'
       end
-      vim.notify(('Build failed for %s:\n%s'):format(name, output), vim.log.levels.Error)
+      vim.notify(('Build failed for %s:\n%s'):format(name, output), vim.state.log.levels.Error)
     end
   end
 
@@ -421,7 +421,7 @@ do
             command = 'eslint.applyAllFixes',
             arguments = {
               {
-                uri = vim.uri_from_bufnr(bufnr),
+                uri = vim.uri.from_bufnr(bufnr),
                 version = vim.lsp.util.buf_versions[bufnr],
               },
             },
@@ -573,7 +573,7 @@ do
   vim.pack.add { { src = gh 'nvim-treesitter/nvim-treesitter', version = 'main' } }
 
   -- Ensure basic parsers are installed
-  local parsers = { 'bash', 'c', 'diff', 'html', 'lua', 'luadoc', 'markdown', 'markdown_inline', 'query', 'vim', 'vimdoc' }
+  local parsers = { 'bash', 'c', 'html', 'lua', 'luadoc', 'markdown', 'markdown_inline', 'query', 'vim', 'vimdoc' }
   require('nvim-treesitter').install(parsers)
 
   ---@param buf integer
